@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #0b0d10;
+  --bg-surface: #12161c;
+  --bg-elevated: #191e26;
+  --bg-hover: #212732;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text-primary: #f4f6f9;
+  --text-secondary: #98a2b3;
+  --text-muted: #667085;
+  --accent: #c6f135;
+  --accent-hover: #d3f759;
+  --accent-fg: #0b0d10;
+  --accent-soft: rgba(198, 241, 53, 0.12);
+  --muscle-idle: #242a35;
+  --muscle-stroke: #0b0d10;
+}
+
+html.light {
+  color-scheme: light;
+  --bg-canvas: #f4f5f7;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f0f2f5;
+  --bg-hover: #e6e9ef;
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #5b8a00;
+  --accent-hover: #4c7400;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(91, 138, 0, 0.1);
+  --muscle-idle: #d6dce5;
+  --muscle-stroke: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+select option {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.surface-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Crisp custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.42);
+}
+
+/* Remove number input spinners */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* Subtle athletic grid texture */
+.atlas-grid-bg {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+html.light .atlas-grid-bg {
+  background-image: linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+}
+
+/* Ensure crisp lime accent contrast in light studio mode */
+html.light .text-\[\#C6F135\] {
+  color: #4f7700;
+}
+html.light .hover\:text-\[\#C6F135\]:hover {
+  color: #4f7700;
+}
+html.light section.bg-\[\#0B0D10\] {
+  --bg-elevated: #191e26;
+  --muscle-idle: #262d38;
+  --muscle-stroke: #0b0d10;
+  --border-strong: rgba(255, 255, 255, 0.14);
+}
+html.light section.bg-\[\#0B0D10\] .text-\[\#C6F135\] {
+  color: #c6f135;
+}
+html.light .surface-card .bg-\[\#C6F135\]\/15,
+html.light .surface-card .bg-\[\#C6F135\]\/12,
+html.light .surface-card .bg-\[\#C6F135\]\/10 {
+  background-color: rgba(91, 138, 0, 0.12);
+}
+html.light .text-amber-400 {
+  color: #b45309;
+}
+html.light .text-emerald-400 {
+  color: #047857;
+}
+html.light .text-sky-400 {
+  color: #0369a1;
+}
+html.light .text-rose-400 {
+  color: #be123c;
+}
+
+/* Hide scrollbars cleanly on horizontal mobile strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
